@@ -48,7 +48,7 @@
   --font-rounded: ui-rounded, system-ui, sans-serif;
 }
 
-/* Semantic tokens (Colors.light / Colors.dark in the app). They follow the system theme. */
+/* Semantic tokens (Colors.light / Colors.dark in the app). */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -75,64 +75,62 @@
   --color-on-streak-flame: var(--on-streak-flame);
 }
 
+/*
+ * Theme. Each token is light-dark(light value, dark value): the browser picks one from
+ * the element's color-scheme. By default it follows the system; data-theme on <html>
+ * (set by the theme switcher, see lib/theme.ts) forces one.
+ */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --background: var(--color-neutral-50);
-  --surface: var(--color-neutral-0);
-  --border: var(--color-neutral-200);
-  --foreground: var(--color-neutral-950);
-  --foreground-secondary: rgb(15 12 21 / 0.72);
-  --foreground-muted: var(--color-neutral-600);
+  --background: light-dark(var(--color-neutral-50), var(--color-neutral-950));
+  --surface: light-dark(var(--color-neutral-0), var(--color-neutral-900));
+  --border: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+  --foreground: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+  --foreground-secondary: light-dark(rgb(15 12 21 / 0.72), rgb(250 248 253 / 0.78));
+  /* Dark uses 400, lighter than 500: reads better on glass and near-black backgrounds. */
+  --foreground-muted: light-dark(var(--color-neutral-600), var(--color-neutral-400));
   --primary: var(--color-brand-500);
   --on-primary: var(--color-neutral-0);
-  --primary-tonal: rgb(138 79 240 / 0.12);
-  --on-primary-tonal: var(--color-brand-700);
-  --accent: var(--color-brand-600);
-  --glass-tint: rgb(255 255 255 / 0.55);
-  --brand-fill: var(--color-brand-600);
+  --primary-tonal: light-dark(rgb(138 79 240 / 0.12), rgb(164 123 250 / 0.18));
+  --on-primary-tonal: light-dark(var(--color-brand-700), var(--color-brand-200));
+  /* On dark backgrounds a light tone contrasts better than the base. */
+  --accent: light-dark(var(--color-brand-600), var(--color-brand-300));
+  --glass-tint: light-dark(rgb(255 255 255 / 0.55), rgb(15 12 21 / 0.6));
+  --brand-fill: light-dark(var(--color-brand-600), var(--color-brand-700));
   --on-brand-fill: var(--color-neutral-0);
   --paused: var(--color-amber);
   --on-paused: var(--color-on-amber);
-  /* Light amber is unreadable on white: use the deep one. */
-  --achievement: var(--color-amber-deep);
+  /* Light amber is unreadable on white: light uses the deep one. */
+  --achievement: light-dark(var(--color-amber-deep), var(--color-amber));
   --achievement-tonal: rgb(245 192 74 / 0.14);
-  --skeleton: var(--color-neutral-200);
-  --streak: var(--color-amber-deep);
+  --skeleton: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+  --streak: light-dark(var(--color-amber-deep), var(--color-amber));
   --streak-flame-top: var(--color-fire-top);
   --streak-flame-bottom: var(--color-fire-bottom);
   --on-streak-flame: var(--color-on-amber);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 
-    --background: var(--color-neutral-950);
-    --surface: var(--color-neutral-900);
-    --border: var(--color-neutral-800);
-    --foreground: var(--color-neutral-50);
-    --foreground-secondary: rgb(250 248 253 / 0.78);
-    /* Lighter than 500: reads better on glass and near-black backgrounds. */
-    --foreground-muted: var(--color-neutral-400);
-    --primary: var(--color-brand-500);
-    --on-primary: var(--color-neutral-0);
-    --primary-tonal: rgb(164 123 250 / 0.18);
-    --on-primary-tonal: var(--color-brand-200);
-    /* On dark backgrounds a light tone contrasts better than the base. */
-    --accent: var(--color-brand-300);
-    --glass-tint: rgb(15 12 21 / 0.6);
-    --brand-fill: var(--color-brand-700);
-    --on-brand-fill: var(--color-neutral-0);
-    --paused: var(--color-amber);
-    --on-paused: var(--color-on-amber);
-    --achievement: var(--color-amber);
-    --achievement-tonal: rgb(245 192 74 / 0.14);
-    --skeleton: var(--color-neutral-800);
-    --streak: var(--color-amber);
-    --streak-flame-top: var(--color-fire-top);
-    --streak-flame-bottom: var(--color-fire-bottom);
-    --on-streak-flame: var(--color-on-amber);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * dark: variant for the few cases tokens can't cover (e.g. swapping an image).
+ * Matches a forced dark theme, or the system one when no theme is forced.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
   }
 }
 
