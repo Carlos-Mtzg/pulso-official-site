@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <polyline points="120,600 232,600 280,530 328,600 364,600 432,300 512,760 572,522 616,600 846,600" fill="none" stroke="#FFFFFF" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="846" cy="600" r="80" fill="#FFFFFF" fill-opacity="0.3"/>
+  <circle cx="846" cy="600" r="50" fill="#FFFFFF"/>
+</svg>

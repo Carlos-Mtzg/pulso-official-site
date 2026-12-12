@@ -1,1 +1,143 @@
 @import "tailwindcss";
+
+/*
+ * Pulso palette, ported from the app (src/constants/theme.ts).
+ * Monochromatic brand: one purple hue plus its tones and opacities, and neutrals
+ * tinted with the same hue. Amber is the only semantic exception.
+ * Tailwind's default palette is removed so no off-brand color can sneak in.
+ */
+@theme static {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Brand scale. 500 is the base purple; 700 is the splash / fill purple. */
+  --color-brand-50: #f6f2ff;
+  --color-brand-100: #ede5ff;
+  --color-brand-200: #dbccff;
+  --color-brand-300: #c2a6ff;
+  --color-brand-400: #a47bfa;
+  --color-brand-500: #8a4ff0;
+  --color-brand-600: #7535db;
+  --color-brand-700: #6128b8;
+  --color-brand-800: #4f2396;
+  --color-brand-900: #411f79;
+  --color-brand-950: #260f4c;
+
+  /* Neutrals with a slight purple tint (not pure gray). */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #faf8fd;
+  --color-neutral-100: #f2eff8;
+  --color-neutral-200: #e4dfee;
+  --color-neutral-400: #ada7c0;
+  --color-neutral-500: #8c86a0;
+  --color-neutral-600: #5f5974;
+  --color-neutral-800: #2a2536;
+  --color-neutral-900: #1a1622;
+  --color-neutral-950: #0f0c15;
+
+  /* Signal colors: amber means paused and achievements; fire is the streak flame. */
+  --color-amber: #f5c04a;
+  --color-amber-deep: #b7790f;
+  --color-on-amber: #2b1d00;
+  --color-fire-top: #ffc83d;
+  --color-fire-bottom: #f2711c;
+
+  /* SF Pro Rounded on Apple devices, like the app's numbers. Use with tabular-nums. */
+  --font-rounded: ui-rounded, system-ui, sans-serif;
+}
+
+/* Semantic tokens (Colors.light / Colors.dark in the app). They follow the system theme. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-tonal: var(--primary-tonal);
+  --color-on-primary-tonal: var(--on-primary-tonal);
+  --color-accent: var(--accent);
+  --color-glass-tint: var(--glass-tint);
+  --color-brand-fill: var(--brand-fill);
+  --color-on-brand-fill: var(--on-brand-fill);
+  --color-paused: var(--paused);
+  --color-on-paused: var(--on-paused);
+  --color-achievement: var(--achievement);
+  --color-achievement-tonal: var(--achievement-tonal);
+  --color-skeleton: var(--skeleton);
+  --color-streak: var(--streak);
+  --color-streak-flame-top: var(--streak-flame-top);
+  --color-streak-flame-bottom: var(--streak-flame-bottom);
+  --color-on-streak-flame: var(--on-streak-flame);
+}
+
+:root {
+  color-scheme: light;
+
+  --background: var(--color-neutral-50);
+  --surface: var(--color-neutral-0);
+  --border: var(--color-neutral-200);
+  --foreground: var(--color-neutral-950);
+  --foreground-secondary: rgb(15 12 21 / 0.72);
+  --foreground-muted: var(--color-neutral-600);
+  --primary: var(--color-brand-500);
+  --on-primary: var(--color-neutral-0);
+  --primary-tonal: rgb(138 79 240 / 0.12);
+  --on-primary-tonal: var(--color-brand-700);
+  --accent: var(--color-brand-600);
+  --glass-tint: rgb(255 255 255 / 0.55);
+  --brand-fill: var(--color-brand-600);
+  --on-brand-fill: var(--color-neutral-0);
+  --paused: var(--color-amber);
+  --on-paused: var(--color-on-amber);
+  /* Light amber is unreadable on white: use the deep one. */
+  --achievement: var(--color-amber-deep);
+  --achievement-tonal: rgb(245 192 74 / 0.14);
+  --skeleton: var(--color-neutral-200);
+  --streak: var(--color-amber-deep);
+  --streak-flame-top: var(--color-fire-top);
+  --streak-flame-bottom: var(--color-fire-bottom);
+  --on-streak-flame: var(--color-on-amber);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --background: var(--color-neutral-950);
+    --surface: var(--color-neutral-900);
+    --border: var(--color-neutral-800);
+    --foreground: var(--color-neutral-50);
+    --foreground-secondary: rgb(250 248 253 / 0.78);
+    /* Lighter than 500: reads better on glass and near-black backgrounds. */
+    --foreground-muted: var(--color-neutral-400);
+    --primary: var(--color-brand-500);
+    --on-primary: var(--color-neutral-0);
+    --primary-tonal: rgb(164 123 250 / 0.18);
+    --on-primary-tonal: var(--color-brand-200);
+    /* On dark backgrounds a light tone contrasts better than the base. */
+    --accent: var(--color-brand-300);
+    --glass-tint: rgb(15 12 21 / 0.6);
+    --brand-fill: var(--color-brand-700);
+    --on-brand-fill: var(--color-neutral-0);
+    --paused: var(--color-amber);
+    --on-paused: var(--color-on-amber);
+    --achievement: var(--color-amber);
+    --achievement-tonal: rgb(245 192 74 / 0.14);
+    --skeleton: var(--color-neutral-800);
+    --streak: var(--color-amber);
+    --streak-flame-top: var(--color-fire-top);
+    --streak-flame-bottom: var(--color-fire-bottom);
+    --on-streak-flame: var(--color-on-amber);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
