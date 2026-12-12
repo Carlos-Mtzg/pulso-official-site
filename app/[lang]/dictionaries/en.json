@@ -5,5 +5,11 @@
   },
   "languageSwitcher": {
     "label": "Change language"
+  },
+  "themeSwitcher": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

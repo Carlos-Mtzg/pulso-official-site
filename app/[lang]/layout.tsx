@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { InlineScript } from "@/components/inline-script";
 import { locales } from "@/lib/i18n/config";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 import { getDictionary, getLocale } from "./dictionaries";
 
@@ -26,7 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
-    <html lang={await getLocale()} className="h-full antialiased">
+    // suppressHydrationWarning: the head script may add data-theme before React hydrates.
+    <html lang={await getLocale()} className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <InlineScript html={themeScript} />
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );
